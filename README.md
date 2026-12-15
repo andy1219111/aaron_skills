@@ -5,7 +5,7 @@ WorkBuddy Agent Skills 集合：把研发、产品与文档工作中反复用到
 <div align="center">
 
 ![平台](https://img.shields.io/badge/平台-WorkBuddy-blue)
-![技能数](https://img.shields.io/badge/skills-4-green)
+![技能数](https://img.shields.io/badge/skills-5-green)
 ![版本](https://img.shields.io/badge/version-TODO-lightgrey)
 ![许可证](https://img.shields.io/badge/license-see%20per%20skill-orange)
 
@@ -34,7 +34,7 @@ WorkBuddy Agent Skills 集合：把研发、产品与文档工作中反复用到
 
 ## 项目简介
 
-本仓库是 Aaron 的 WorkBuddy 技能集（`aaron_skills`），面向**研发负责人、产品与架构师**，把"技术文档编写、项目产品介绍、技术开发合同认定改写、在线课程自动学习"等高重复度工作封装为 **Agent Skill**——每个技能以 `SKILL.md` 为核心，附带脚本、参考规范或资源模板，由智能体按既定流程驱动执行。
+本仓库是 Aaron 的 WorkBuddy 技能集（`aaron_skills`），面向**研发负责人、产品与架构师**，把"技术文档编写、项目产品介绍、技术开发合同认定改写、在线课程自动学习、产品界面原型绘制"等高重复度工作封装为 **Agent Skill**——每个技能以 `SKILL.md` 为核心，附带脚本、参考规范或资源模板，由智能体按既定流程驱动执行。
 
 它不是可编译的软件工程，而是**提示词流程 + 轻量脚本**的知识资产集合，共同纪律是：**内容可追溯、信息不编造、关键节点需人工确认**。
 
@@ -46,6 +46,7 @@ WorkBuddy Agent Skills 集合：把研发、产品与文档工作中反复用到
 | `project-intro-writer` | 项目产品介绍撰写 | 三段式中性产品介绍 `readme.md` + 「待补充事项与资料来源」配套文件；附带目录扫描与 Office 文本提取脚本 |
 | `tech-contract-recognition-rewrite` | 技术开发合同认定改写 | 将偏开发视角的合同/方案改写为成果导向、可通过技术合同认定的文本，核心是第一条四款（目标、内容、方法和路线、指标参数） |
 | `kylinos-kyca-course-learner` | 麒麟 KYCA 课程自动学习 | 通过 chrome-devtools MCP 驱动已登录浏览器，自动推进 `inst.kylinos.cn` 任务课程；PDF 滚到底触发完成、视频 1x 真实时间播放并续播、习题逐题解析后询问是否代答 |
+| `prototype-design` | 产品界面原型绘制 | 逐页绘制高保真 UI 原型 / 线框图 / 交互稿；"先定全貌 → 选页 → 先写方案确认后再画"三步工作流 + 控件唯一实例/拷贝复用铁律；Pencil（pen.dev 新版 / 老版双轨）为主、HTML 单文件回退；产出 PNG 位图 + `.pen`/`.html` 源 + 页面方案 |
 
 ## 环境要求
 
@@ -57,6 +58,8 @@ WorkBuddy Agent Skills 集合：把研发、产品与文档工作中反复用到
 | PyMuPDF（`pymupdf`） | 可选 | `extract_office.py` 解析 PDF 时优先使用，缺失时脚本会提示安装 |
 | chrome-devtools MCP 连接器 | 需已连接并授权 | 仅 `kylinos-kyca-course-learner` 需要，用于驱动浏览器 |
 | Chrome 浏览器（目标站点处于登录态） | 用户自行打开并登录 | 仅课程自动学习技能需要 |
+| Pencil MCP 工具（`mcp__pencil__*`） | 可选；pen.dev 新版为主路，Pencil 2.0.3 老版兼容 | 仅 `prototype-design` 需要，用于绘制并导出 `.pen` 原型；实测不通则回退 HTML |
+| 现代浏览器 | 用于查看 HTML 原型 | 仅 `prototype-design` 回退路径需要 |
 
 > 说明：上表中标注 `[待补充]` 的版本号在工作空间内无据可查，请使用前确认并替换。
 
@@ -120,6 +123,7 @@ python extract_office.py <文件1> <文件2> ...
 @skill:"project-intro-writer"  为 <项目资料目录> 写一份产品介绍
 @skill:"tech-contract-recognition-rewrite"  按认定要求改写这份技术开发合同第一条
 @skill:"kylinos-kyca-course-learner"  帮我推进这个课程任务：<taskCourse 链接>
+@skill:"prototype-design"  按这个页面清单逐页画出原型：<页面清单/要素框架>
 ```
 
 各技能的能力边界与触发词，以对应 `SKILL.md` 头部的 `description` 字段为准。
@@ -148,11 +152,19 @@ aaron_skills/
 │   └── references/
 │       ├── checklist.md                       # 交稿前自检清单
 │       └── formulas.md                        # 句式模板库与措辞转换表
-└── kylinos-kyca-course-learner/
-    ├── SKILL.md                               # 课程自动学习主流程
+├── kylinos-kyca-course-learner/
+│   ├── SKILL.md                               # 课程自动学习主流程
+│   └── references/
+│       ├── pdf_scroll.js                      # PDF 滚到末页触发完成的页面内脚本
+│       └── video_runner.js                    # 视频 1x 播放 + 重置续播运行器
+└── prototype-design/
+    ├── SKILL.md                               # 原型绘制三步工作流 + 四条铁律
+    ├── assets/
+    │   └── template-企业后台风.html           # 默认风格模板（HTML 回退路径）
     └── references/
-        ├── pdf_scroll.js                      # PDF 滚到末页触发完成的页面内脚本
-        └── video_runner.js                    # 视频 1x 播放 + 重置续播运行器
+        ├── 控件注册表-模板与用法.md           # 控件唯一实例/拷贝复用的注册表机制
+        ├── 组件规格与状态映射.md              # 像素级规格、状态色映射、列宽算法
+        └── pencil-踩坑与写法.md               # Pencil 新版/老版双轨 API 对照与踩坑
 ```
 
 ## 配置说明
@@ -175,6 +187,7 @@ aaron_skills/
 - **人工确认节点**：`writing-tech-docs` 的素材盘点、模板选择、大纲、图表草图需用户确认；`project-intro-writer` 一次只处理一个项目；`tech-contract-recognition-rewrite` 逐款改写、一次一款。
 - **课程自动学习的硬约束**：浏览器必须由用户自行打开并登录；视频须 1x 真实时间播放（倍速会因服务端封顶导致进度不足）；习题默认由用户自行作答，仅在用户明确同意后才代为勾选提交。
 - **合规与边界**：`kylinos-kyca-course-learner` 仅用于你本人有权限访问的课程，请遵守平台使用条款。
+- **原型绘制的硬约束**：`prototype-design` 必须先写页面方案、用户确认后才可动画布；同类页面（新增/编辑、列表/空态等）要成对通盘改；同名字段跨页同规格；控件全站只定义一次、后续只拷贝。Pencil 可用性以工具实测为准（先试 `get_app_state`，再试 `get_editor_state`），不可用才回退 HTML 并明示。
 - **编码说明**：原根目录 `README.md` 为 UTF-16 单行星号标题（`# aaron_skills`），本文件以 UTF-8 重写。
 - **占位符**：文中 `[待补充]`、`[待确认]`、`[WorkBuddy技能加载目录]` 等均为未能从工作空间确认的信息，使用前请替换，不要当作事实（仓库地址已按 `origin` 补实）。
 
@@ -192,6 +205,9 @@ A：核心解析零依赖；仅处理 PDF 时优先用 PyMuPDF，缺失时执行
 **Q4：许可证怎么看？**
 A：按技能分别看 `SKILL.md` 的 `license` 字段：`kylinos-kyca-course-learner` 标注 MIT，`writing-tech-docs` 的 README 声明 MIT；其余技能头部未标注，根目录无 LICENSE 文件——统一口径 [待补充]。
 
+**Q5：画原型一定要装 Pencil 吗？**
+A：不一定。`prototype-design` 绘制前会实测 Pencil 工具连通性：可用则走 Pencil（pen.dev 新版主路 / 2.0.3 老版兼容）导出 PNG + `.pen`；实测不通则回退 HTML 单文件方案，并向你明示。不要用插件列表判断可用性，以实测为准。
+
 ## 贡献
 
 欢迎提交 Issue / PR 完善技能流程、补充模板与修正踩坑记录：https://github.com/andy1219111/aaron_skills/issues 。当前仓库无 `CONTRIBUTING.md`（贡献规范 [待补充]）。提交时请保持"可追溯、不虚构、流程有序"的核心原则。
@@ -200,4 +216,4 @@ A：按技能分别看 `SKILL.md` 的 `license` 字段：`kylinos-kyca-course-le
 
 各技能许可证见上文 FAQ 与各自 `SKILL.md`；仓库级统一许可证 [待补充]。
 
-> 最近更新：2026-11-17（依据当前工作空间内容生成）。
+> 最近更新：2026-12-15（新增 `prototype-design` 技能，依当前工作空间内容更新）。

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原型模板 · 企业后台风</title>
+<style>
+:root{
+  --brand-ink:#00053E; --brand-orange:#F48521; --brand-orange-d:#EC6826; --brand-blue:#2C86E0; --brand-blue-d:#1150A2;
+  --ink-950:#00053E; --ink-900:#1A1E51; --ink-800:#333765; --ink-700:#52557C; --ink-600:#737695;
+  --ink-500:#999BB2; --ink-300:#B8B9C9; --ink-200:#D1D2DC; --ink-100:#E6E6EC; --ink-50:#F2F2F5;
+  --orange-900:#7F4511; --orange-800:#9C5515; --orange-700:#B96519; --orange-600:#D4741D;
+  --orange-500:#F48521; --orange-100:#FEF0E4; --orange-50:#FEF8F2;
+  --blue-700:#2164A8; --blue-500:#2C86E0; --blue-300:#A6CCF2; --blue-100:#E6F0FB; --blue-50:#F2F8FD;
+  --text-1:#00053E; --text-2:#33383F; --text-3:#5B6478; --text-4:#8A94A6;
+  --line-1:#E5E7EB; --line-2:#DDE1E8; --bg-page:#F5F7FA; --bg-card:#FFFFFF;
+  --success:#15803D; --success-bg:#EAF7EF; --info:#2164A8; --info-bg:#E6F0FB;
+  --warning:#9C5515; --warning-bg:#FEF0E4; --danger:#D93026; --danger-bg:#FDECEA;
+  --muted:#5B6478; --muted-bg:#F2F2F5;
+  --shadow-card:0 1px 3px rgba(0,5,62,.06); --mask:rgba(0,5,62,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg-page);color:var(--text-2);font-size:14px;}
+.mono{font-family:"JetBrains Mono",Consolas,monospace;}
+/* 布局骨架 */
+.layout{display:flex;min-height:100vh;}
+.sidebar{width:220px;background:var(--ink-950);color:#fff;flex-shrink:0;}
+.sidebar .logo{height:56px;display:flex;align-items:center;padding:0 20px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.08);}
+.sidebar .group{padding:12px 0 4px 20px;font-size:12px;color:var(--ink-600);}
+.sidebar .item{display:flex;align-items:center;height:40px;padding:0 20px;color:rgba(255,255,255,.9);cursor:pointer;font-size:13px;}
+.sidebar .item:hover{background:var(--ink-900);}
+.sidebar .item.active{background:var(--ink-800);border-left:3px solid var(--brand-orange);}
+.main{flex:1;display:flex;flex-direction:column;}
+.topbar{height:56px;background:var(--ink-950);color:#fff;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid rgba(255,255,255,.08);}
+.content{flex:1;padding:24px;}
+.card{background:var(--bg-card);border:1px solid #EBEEF3;box-shadow:var(--shadow-card);border-radius:4px;padding:20px;margin-bottom:16px;}
+/* 按钮 */
+.btn{height:32px;padding:0 14px;border-radius:4px;border:1px solid transparent;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;}
+.btn-primary{background:var(--ink-950);color:#fff;}
+.btn-primary:hover{background:var(--ink-900);}
+.btn-secondary{background:#fff;border:1px solid var(--orange-600);color:var(--orange-800);}
+.btn-secondary:hover{background:var(--orange-50);}
+.btn-danger{background:var(--danger);color:#fff;}
+/* 状态徽标 */
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;}
+.badge.info{background:var(--info-bg);color:var(--info);}
+.badge.success{background:var(--success-bg);color:var(--success);}
+.badge.warning{background:var(--warning-bg);color:var(--warning);}
+.badge.danger{background:var(--danger-bg);color:var(--danger);}
+.badge.muted{background:var(--muted-bg);color:var(--muted);}
+/* 表格 */
+table{width:100%;border-collapse:collapse;}
+thead th{background:var(--bg-page);color:var(--text-3);font-size:12px;font-weight:500;height:44px;text-align:left;padding:0 16px;border-bottom:1px solid var(--line-1);}
+tbody td{height:60px;padding:0 16px;border-bottom:1px solid var(--line-1);font-size:13px;}
+tbody tr:hover{background:#FAFBFC;}
+/* 输入框 */
+.input{height:36px;padding:0 12px;border:1px solid var(--line-2);border-radius:4px;font-size:13px;font-family:inherit;background:#fff;}
+.input:focus{outline:none;border:2px solid var(--brand-orange);box-shadow:0 0 0 3px rgba(244,133,33,.15);}
+/* 页面标题 */
+.page-title{font-size:20px;font-weight:600;color:var(--text-1);}
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="logo">数据库加密产品</div>
+    <div class="group">分组标题</div>
+    <div class="item active">菜单项（选中）</div>
+    <div class="item">菜单项</div>
+    <div class="item">菜单项</div>
+  </aside>
+  <!-- 主区 -->
+  <div class="main">
+    <header class="topbar">面包屑 / 当前页</header>
+    <main class="content">
+      <div class="card">
+        <h1 class="page-title">页面标题</h1>
+        <p style="margin-top:8px;color:var(--text-3);">说明文字</p>
+        <div style="margin-top:16px;">
+          <button class="btn btn-primary">主按钮</button>
+          <button class="btn btn-secondary">次按钮</button>
+          <button class="btn btn-danger">危险按钮</button>
+        </div>
+        <div style="margin-top:16px;">
+          <span class="badge info">进行中</span>
+          <span class="badge success">已完成</span>
+          <span class="badge warning">降级</span>
+          <span class="badge danger">失败</span>
+          <span class="badge muted">停用</span>
+        </div>
+      </div>
+      <div class="card" style="padding:0;">
+        <table>
+          <thead><tr><th>列 1</th><th>列 2</th><th>列 3</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>数据 A</td><td class="mono">10.0.1.21:3306</td><td>说明</td><td><span class="badge success">已加密</span></td><td><button class="btn btn-secondary" style="height:28px;">操作</button></td></tr>
+            <tr><td>数据 B</td><td class="mono">10.0.1.22:3306</td><td>说明</td><td><span class="badge info">待预检</span></td><td><button class="btn btn-secondary" style="height:28px;">操作</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
